@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un regalo para papá</title>
+<meta name="claude:search" content="Ticket regalo interactivo para un día de forfait de esquí. Se desliza un esquiador por la pista para descubrirlo, se elige estación y día y se envía la respuesta por WhatsApp. Estilo nieve y montaña.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,500&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#F2F7FB;--tinta:#10263F;--barro:#1D5C96;--oscuro:#0F2B4A;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--oscuro);color:var(--tinta);font:16px/1.5 Karla,system-ui,sans-serif}
+main{max-width:420px;margin:0 auto;padding:24px 16px 40px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.saludo{text-align:center;color:#FFFFFF;margin:0 0 18px}
+.saludo h2{margin:0 0 4px;font-size:28px}
+.saludo p{margin:0}
+.ticket{position:relative;border-radius:18px;overflow:hidden;background:var(--crema);box-shadow:0 18px 40px #0006}
+.cuerpo{padding:28px 24px 22px;text-align:center}
+.eti{font-size:12px;font-weight:700;letter-spacing:3px;color:#1D5C96}
+.ticket h1{font-size:34px;margin:12px 0 6px}
+.para{font:italic 500 21px Fraunces,Georgia,serif;color:#1D5C96;margin:0 0 10px}
+.pie{border-top:4px dashed var(--crema);background:var(--barro);color:#FFFFFF;padding:18px;text-align:center}
+.pie svg{width:130px;height:130px}
+.pie path,.pie ellipse{stroke-dasharray:1;stroke-dashoffset:0}
+.abierto .pie path,.abierto .pie ellipse{animation:dibuja 1.8s ease both}
+@keyframes dibuja{from{stroke-dashoffset:1}}
+#capa{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:24px;background:linear-gradient(#BFDDF3,#F7FBFF);text-align:center;transition:opacity .7s,transform .7s}
+#capa strong{font:600 26px Fraunces,Georgia,serif}
+#capa svg{width:100%}
+#bajada{width:100%;height:48px;accent-color:#1D5C96;cursor:pointer}
+.abierto #capa{opacity:0;transform:translateY(100%);pointer-events:none;visibility:hidden;transition:opacity .7s,transform .7s,visibility 0s .7s}
+#saltar{display:block;margin:14px auto 0;background:none;border:0;color:#FFFFFF;text-decoration:underline;font:inherit;min-height:44px;cursor:pointer}
+</style>
+<div class="saludo">
+  <h2>¡Felices fiestas!</h2>
+  <p id="guia">Baja al esquiador hasta el final para descubrir tu regalo</p>
+</div>
+<div class="ticket" id="ticket">
+  <div class="cuerpo">
+    <div class="eti">TICKET REGALO · 1 DÍA DE ESQUÍ</div>
+    <h1>Forfait<br>para esquiar</h1>
+    <p class="para">Para ti, papá</p>
+    <p>Si el tiempo nos lo permite, nos espera un día en la nieve. Tú eliges la estación y la fecha.</p>
+    <div>Con cariño, <strong>Hugo</strong></div>
+  </div>
+  <div class="pie">
+    <svg viewBox="0 0 170 170" role="img" aria-label="Montañas nevadas y un esquiador bajando" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path pathLength="1" d="M8 130L58 45l24 40l22-30l58 75"/>
+      <path pathLength="1" d="M43 70l10 8l7-7l12 9"/>
+      <path pathLength="1" d="M20 145c40-14 90 12 135-2"/>
+      <ellipse pathLength="1" cx="122" cy="72" rx="6" ry="6"/>
+      <path pathLength="1" d="M120 82l-8 18l14 8l-4 16M112 100l-14 2M104 122l40 8"/>
+    </svg>
+  </div>
+  <div id="capa">
+    <strong>¡A la pista!</strong>
+    <svg viewBox="0 0 300 220" aria-hidden="true">
+      <path d="M0 50L300 200V220H0Z" fill="#fff"/>
+      <path d="M0 50L300 200" stroke="#1D5C96" stroke-width="3"/>
+      <path d="M268 184v-50l28 9l-28 9" fill="#C9372C" stroke="#10263F" stroke-width="3"/>
+      <g id="esqui" transform="translate(30 65)">
+        <g transform="rotate(26.6)" fill="none" stroke="#10263F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-24 -2H24l6-6M-6 -2l10-14l-14-9l8-16M-2 -41l12 12l12-3M-2 -41l-10 14l-12 8"/>
+          <circle cx="3" cy="-52" r="7" fill="#C9372C" stroke="none"/>
+        </g>
+      </g>
+    </svg>
+    <label for="bajada">Desliza hacia la derecha</label>
+    <input type="range" id="bajada" min="0" max="100" value="0">
+  </div>
+</div>
+<button id="saltar" type="button">Descubrir sin esquiar</button>
+
+<style>
+.reserva{margin-top:22px;background:var(--crema);border-radius:18px;padding:22px}
+.reserva h2{margin:0 0 14px;font-size:24px}
+.reserva label{display:block;font-weight:700;margin-bottom:12px}
+.reserva input{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 10px;border:2px solid var(--barro);border-radius:10px;background:#fff;color:var(--tinta);font:inherit}
+.enviar{display:block;text-align:center;padding:13px;border-radius:999px;background:#17663A;color:#fff;font-weight:700;text-decoration:none}
+.enviar[aria-disabled=true]{background:#6f625b}
+#texto{font-size:14px;margin:12px 0 0;user-select:all}
+.confeti{position:fixed;top:-12px;width:10px;height:10px;border-radius:50%;pointer-events:none;animation:cae 2.6s ease-in forwards}
+@keyframes cae{to{transform:translateY(105vh) rotate(540deg)}}
+</style>
+<section class="reserva" id="reserva" hidden>
+  <h2>¿Dónde y cuándo?</h2>
+  <label>Estación<input type="text" id="pista" list="pistas" placeholder="La que tú quieras" autocomplete="off"></label>
+  <datalist id="pistas"><option value="Baqueira Beret"><option value="La Molina"><option value="Masella"><option value="Grandvalira"><option value="Boí Taüll"></datalist>
+  <label>Día<input type="date" id="dia"></label>
+  <a class="enviar" id="enviar" aria-disabled="true" target="_blank" rel="noopener">Primero elige estación y día</a>
+  <p id="texto"></p>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const ticket=$('ticket');
+let abierto=false;
+$('bajada').addEventListener('input',e=>{
+  const t=e.target.value/100;
+  $('esqui').setAttribute('transform',`translate(${30+t*225} ${65+t*112.5})`);
+  if(t>=.95)abrir();
+});
+function abrir(){
+  if(abierto)return;
+  abierto=true;
+  ticket.classList.add('abierto');
+  $('saltar').hidden=true;
+  $('reserva').hidden=false;
+  $('guia').textContent='Ahora elige dónde y cuándo';
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    for(let i=0;i<40;i++){
+      const s=document.createElement('span');s.className='confeti';
+      s.style.left=Math.random()*100+'vw';
+      s.style.background=['#FFFFFF','#CFE4F5','#9CC3E6','#FFFFFF'][i%4];
+      s.style.animationDelay=Math.random()*.8+'s';
+      document.body.append(s);setTimeout(()=>s.remove(),3600);
+    }
+  }
+}
+$('saltar').addEventListener('click',abrir);
+
+const hoy=new Date();
+$('dia').min=[hoy.getFullYear(),String(hoy.getMonth()+1).padStart(2,'0'),String(hoy.getDate()).padStart(2,'0')].join('-');
+function actualizar(){
+  const v=$('dia').value,a=$('enviar'),p=$('pista').value.trim(),ok=p&&v&&v>=$('dia').min;
+  if(!ok){a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.textContent='Primero elige estación y día';$('texto').textContent='';return}
+  const fecha=new Date(v+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const msg=`¡Gracias por el regalo! Quiero ir a esquiar a ${p} el ${fecha}.`;
+  a.href='https://wa.me/?text='+encodeURIComponent(msg);
+  a.setAttribute('aria-disabled','false');
+  a.textContent='Enviar por WhatsApp';
+  $('texto').textContent='Si no se abre WhatsApp, copia este mensaje: '+msg;
+}
+$('dia').addEventListener('input',actualizar);
+$('pista').addEventListener('input',actualizar);
+</script>
+</body>
+</html>
